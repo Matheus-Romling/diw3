@@ -1,0 +1,124 @@
+@startuml
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+skinparam classBackgroundColor #F5F8F0
+skinparam classBorderColor #175E4C
+skinparam ArrowColor #68756F
+title Campus — Classes implementadas (v1)
+class Usuario {
+  +id: UUID
+  +nome: String
+  +email: String
+  +papel: String
+  +curso_id: UUID?
+  +registro: String?
+  +podeGerenciar(): Boolean
+}
+class Curso {
+  +id: UUID
+  +nome: String
+  +creditos: Integer
+}
+class Disciplina {
+  +id: UUID
+  +curso_id: UUID
+  +codigo: String
+  +nome: String
+  +creditos: Integer
+  +descricao: String
+}
+class PeriodoLetivo {
+  +id: UUID
+  +nome: String
+  +inicio: DateTime
+  +fim: DateTime
+  +status: String
+  +estaAberto(agora): Boolean
+}
+class Oferta {
+  +id: UUID
+  +disciplina_id: UUID
+  +curso_id: UUID
+  +professor_id: UUID
+  +periodo_id: UUID
+  +horario: String
+  +status: String
+  +inscritos: Integer {derivado}
+  +vagasDisponiveis(inscritos): Integer
+}
+class Matricula {
+  +id: UUID
+  +aluno_id: UUID
+  +oferta_id: UUID
+  +tipo: String
+  +status: String
+  +criada_em: DateTime
+}
+class NotificacaoCobranca {
+  +id: UUID
+  +aluno_id: UUID
+  +periodo_id: UUID
+  +evento: String
+  +dados: JSON
+  +status: String
+  +criada_em: DateTime
+  +entregue_em: DateTime?
+}
+class SistemaMatriculas {
+  +repositorio
+  +dados
+  +carregar()
+  +inscritos(ofertaId)
+  +confirmar(periodoId, escolhas)
+  +cancelar(id)
+  +encerrar(id)
+}
+interface "Contrato de repositório\n(duck typing em JavaScript)" as Repositorio {
+  +usuarioAtual()
+  +entrar(email, senha)
+  +sair()
+  +cadastrar(nome, email, senha)
+  +carregar()
+  +salvar(tabela, dados)
+  +excluir(tabela, id)
+  +confirmar(periodoId, obrigatorias, optativas)
+  +cancelar(id)
+  +encerrar(id)
+}
+class RepositorioDemo {
+  +modo = demo
+  +dados
+  +persistir()
+  +notificar(alunoId, periodoId, evento)
+  +restaurarDemo()
+}
+class RepositorioSupabase {
+  +modo = supabase
+  +client
+  +resultado(consulta)
+}
+Curso "1" -- "0..*" Disciplina
+Curso "0..1" -- "0..*" Usuario : alunos
+Disciplina "1" -- "0..*" Oferta
+PeriodoLetivo "1" -- "0..*" Oferta
+Usuario "1" -- "0..*" Oferta : professor
+Usuario "1" -- "0..*" Matricula : aluno
+Oferta "1" -- "0..*" Matricula : histórico de inscrições
+Usuario "1" -- "0..*" NotificacaoCobranca : aluno
+PeriodoLetivo "1" -- "0..*" NotificacaoCobranca
+SistemaMatriculas --> Repositorio
+SistemaMatriculas ..> Usuario : instancia modelos ao carregar
+Repositorio <|.. RepositorioDemo
+Repositorio <|.. RepositorioSupabase
+note bottom of Usuario
+  Aluno, professor e secretaria são papéis.
+  Senhas pertencem ao Supabase Auth,
+  não à tabela pública de perfis.
+end note
+note bottom of Matricula
+  Limite: 4 obrigatórias + até 2 optativas
+  na confirmação do plano por período.
+  Histórico cancelado pode ultrapassar
+  60 linhas por oferta ao longo do tempo.
+end note
+@enduml

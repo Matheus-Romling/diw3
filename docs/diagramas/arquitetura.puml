@@ -1,0 +1,46 @@
+@startuml
+!pragma layout smetana
+skinparam componentStyle rectangle
+skinparam componentBackgroundColor #EEF4E9
+skinparam componentBorderColor #175E4C
+title Campus — Arquitetura implementada (v1)
+actor "Aluno / Professor / Secretaria" as Usuario
+package "Navegador" {
+  [index.html + Bootstrap 5 + style.css] as Tela
+  [app.js\nEventos, formulários e renderização] as App
+  [servicos.js\nSistemaMatriculas] as Servico
+  [modelos.js + regras.js] as Dominio
+  [RepositorioDemo] as Demo
+  [RepositorioSupabase] as Remoto
+  database "localStorage\nDados fictícios" as Local
+  [supabase-js] as SDK
+}
+cloud "Supabase (após configuração)" {
+  [Auth\nLogin e sessão] as Auth
+  [Data API + RPC] as API
+  database "PostgreSQL\nTabelas + RLS + funções" as Banco
+  queue "notificacoes_cobranca\nOutbox transacional" as Outbox
+}
+component "Consumidor financeiro externo\n(a implementar quando houver destino)" as Consumidor
+Usuario --> Tela
+Tela --> App
+App --> Servico
+App --> Demo : modo demo
+App --> Remoto : modo Supabase
+Servico --> Dominio
+Servico --> Demo
+Servico --> Remoto
+Demo --> Local
+Demo --> Dominio
+Remoto --> SDK
+SDK --> Auth : e-mail e senha
+SDK --> API : HTTPS + JWT
+API --> Banco : RLS + transações
+Banco --> Outbox : mesma transação
+Consumidor ..> Outbox : consome pendentes / confirma entrega
+note bottom of Banco
+  RPCs validam perfil, período, curso,
+  4+2 opções e máximo de 60 alunos.
+  Encerramento aplica mínimo de 3.
+end note
+@enduml

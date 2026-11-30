@@ -1,0 +1,13 @@
+{
+  "name": "campus-lab03-testes",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test regras.test.mjs banco.test.mjs",
+    "test:interface": "playwright test"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.1",
+    "@playwright/test": "1.65.1"
+  }
+}

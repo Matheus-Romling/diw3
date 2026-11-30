@@ -1,0 +1,56 @@
+@startuml
+!pragma layout smetana
+left to right direction
+skinparam backgroundColor #FFFFFF
+skinparam actorStyle awesome
+skinparam usecaseBackgroundColor #EEF4E9
+skinparam usecaseBorderColor #175E4C
+skinparam ArrowColor #68756F
+title Campus — Casos de uso (v1)
+actor "Usuário" as Usuario
+actor "Aluno" as Aluno
+actor "Professor" as Professor
+actor "Secretaria" as Secretaria
+actor "Sistema de cobranças\n(integração externa futura)" as Financeiro
+Usuario <|-- Aluno
+Usuario <|-- Professor
+Usuario <|-- Secretaria
+rectangle "Sistema de Matrículas" {
+  usecase "Autenticar com senha" as Login
+  usecase "Criar conta de aluno" as Cadastro
+  usecase "Consultar currículo" as Curriculo
+  usecase "Confirmar plano\n4 primeiras + até 2 optativas" as Matricular
+  usecase "Cancelar matrícula" as Cancelar
+  usecase "Consultar minhas matrículas" as Minhas
+  usecase "Consultar alunos\ndas próprias turmas" as Turmas
+  usecase "Manter cursos e disciplinas" as Cursos
+  usecase "Manter dados de alunos\ne professores" as Pessoas
+  usecase "Definir período e\ngerar currículo semestral" as Gerar
+  usecase "Encerrar período" as Encerrar
+  usecase "Ativar ou cancelar turmas\nconforme número de alunos" as Processar
+  usecase "Registrar evento\nna fila de cobranças" as Notificar
+  usecase "Consultar eventos\nde cobrança" as Eventos
+}
+Usuario --> Login
+Aluno --> Cadastro
+Aluno --> Curriculo
+Aluno --> Matricular
+Aluno --> Cancelar
+Aluno --> Minhas
+Aluno --> Eventos
+Professor --> Turmas
+Secretaria --> Cursos
+Secretaria --> Pessoas
+Secretaria --> Gerar
+Secretaria --> Encerrar
+Secretaria --> Eventos
+Matricular ..> Notificar : <<include>>
+Cancelar ..> Notificar : <<include>>
+Encerrar ..> Processar : <<include>>
+Notificar ..> Processar : <<extend>>\n[há cancelamentos]
+Notificar ..> Financeiro : entrega por consumidor externo\n(fora do protótipo)
+note bottom of Login
+  Pré-condição das operações privadas:
+  sessão válida e autorização por perfil.
+end note
+@enduml

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#175e4c" />
+    <meta
+      name="description"
+      content="Portal acadêmico para matrículas, currículos semestrais e gestão de turmas."
+    />
+    <title>Campus · Sistema de Matrículas</title>
+    <link rel="icon" href="assets/img/marca.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/vendor/bootstrap.min.css" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <script defer src="assets/vendor/bootstrap.bundle.min.js"></script>
+    <script defer src="assets/vendor/supabase.js"></script>
+    <script type="module" src="js/app.js"></script>
+  </head>
+  <body>
+    <a href="#conteudo" class="visually-hidden-focusable skip-link"
+      >Pular para o conteúdo</a
+    >
+    <div id="app">
+      <main id="conteudo" class="container py-5">
+        <p role="status">Carregando o portal acadêmico…</p>
+      </main>
+    </div>
+    <div
+      id="mensagem"
+      class="feedback"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    ></div>
+    <div
+      class="modal fade"
+      id="editor"
+      tabindex="-1"
+      aria-labelledby="editor-titulo"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="editor-titulo"></h2>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Fechar"
+            ></button>
+          </div>
+          <div id="editor-corpo"></div>
+        </div>
+      </div>
+    </div>
+    <noscript
+      ><p class="alert alert-warning m-4">
+        Ative o JavaScript para acessar o sistema de matrículas.
+      </p></noscript
+    >
+  </body>
+</html>
