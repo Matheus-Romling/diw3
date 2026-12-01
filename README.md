@@ -117,7 +117,7 @@ node codigo/servidor.mjs
 
 Abra **http://localhost:5500**. Para encerrar o servidor, pressione `Ctrl+C`.
 
-Também é possível servir a pasta `codigo/` com a extensão Live Server do VS Code. Use um servidor HTTP: abrir `index.html` por duplo clique não carrega corretamente os módulos ES nos navegadores.
+Também é possível servir a raiz do repositório com a extensão Live Server do VS Code: o `index.html` da raiz abre automaticamente `codigo/index.html`. A pasta `codigo/` também pode ser servida diretamente. Use um servidor HTTP: abrir `index.html` por duplo clique não carrega corretamente os módulos ES nos navegadores.
 
 ### Contas de demonstração
 
@@ -148,6 +148,7 @@ A organização criada no repositório foi preservada:
 
 ```text
 diw3/
+├── index.html                    # Entrada da raiz; abre codigo/index.html
 ├── codigo/
 │   ├── index.html
 │   ├── servidor.mjs              # Servidor estático opcional

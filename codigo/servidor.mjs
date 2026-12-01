@@ -12,6 +12,9 @@ const tipos = {
   ".js": "text/javascript",
   ".svg": "image/svg+xml",
   ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".webp": "image/webp",
   ".json": "application/json",
 };
 const servidor = createServer(async (req, res) => {

@@ -90,11 +90,23 @@ button:disabled {
 }
 .login-page {
   min-height: 100vh;
+  min-height: 100svh;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  background-color: var(--verde-escuro);
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(9, 39, 31, 0.92) 0%,
+      rgba(9, 39, 31, 0.72) 42%,
+      rgba(9, 39, 31, 0.28) 100%
+    ),
+    url("../img/login-campus.jpg");
+  background-size: cover;
+  background-position: center 35%;
+  background-repeat: no-repeat;
 }
 .login-story {
-  background: var(--verde-escuro);
   color: white;
   position: relative;
   overflow: hidden;
@@ -174,7 +186,12 @@ button:disabled {
 }
 .login-box {
   width: 100%;
-  max-width: 400px;
+  max-width: 480px;
+  padding: 38px;
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 20px;
+  box-shadow: 0 24px 70px rgba(9, 39, 31, 0.24);
 }
 .login-box h2 {
   font-size: 1.9rem;
@@ -860,7 +877,13 @@ p {
     height: 70px;
   }
   .login-page {
-    grid-template-columns: 0.9fr 1fr;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+  }
+  .login-panel {
+    padding: 30px 24px;
+  }
+  .login-box {
+    padding: 30px 26px;
   }
   .login-story {
     padding: 35px;
@@ -884,6 +907,7 @@ p {
 @media (max-width: 600px) {
   .login-page {
     grid-template-columns: 1fr;
+    background-position: 57% top;
   }
   .login-story {
     padding: 24px;
@@ -902,7 +926,10 @@ p {
     display: none;
   }
   .login-panel {
-    padding: 34px 24px;
+    padding: 20px 18px 34px;
+  }
+  .login-box {
+    padding: 28px 22px;
   }
   .login-box h2 {
     font-size: 1.6rem;

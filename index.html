@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Campus · Sistema de Matrículas</title>
+    <script>
+      const destino = new URL("codigo/index.html", window.location.href);
+      destino.search = window.location.search;
+      destino.hash = window.location.hash;
+      window.location.replace(destino.href);
+    </script>
+    <meta http-equiv="refresh" content="0;url=codigo/index.html" />
+  </head>
+  <body>
+    <p>Abrindo o portal acadêmico… <a href="codigo/index.html">Entrar no Campus</a></p>
+  </body>
+</html>
